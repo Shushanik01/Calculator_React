@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/Calculator_React/static/css/main.3bd74ecb.css",
+    "main.js": "/Calculator_React/static/js/main.dbf2d1ee.js",
+    "index.html": "/Calculator_React/index.html",
+    "main.3bd74ecb.css.map": "/Calculator_React/static/css/main.3bd74ecb.css.map",
+    "main.dbf2d1ee.js.map": "/Calculator_React/static/js/main.dbf2d1ee.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.3bd74ecb.css",
+    "static/js/main.dbf2d1ee.js"
+  ]
+}
