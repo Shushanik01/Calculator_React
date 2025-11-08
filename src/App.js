@@ -1,25 +1,65 @@
-import logo from './logo.svg';
-import './App.css';
+import CalculatorBody from "./CalculatorBody.jsx";
+import { Fragment } from "react/jsx-runtime";
+import { useState } from "react";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+function Calculator(){
+
+  const[inputValue, setInputValue] = useState('');
+
+  const handleButton = (value)=>{
+    setInputValue(prev=> prev + value)
+  };
+
+const handleHakadir = (value)=>{
+    setInputValue((Number(value) * -1).toString())
 }
 
-export default App;
+const handleEqual = (value)=>{
+
+  if(value.includes('%')) {
+    let numbers = value.split('%')
+    if(numbers.length === 2 && numbers[1] !== ''){
+      let firstNum = Number(numbers[0])
+      let secondNum = Number(numbers[1])
+
+      let result = (firstNum * secondNum) / 100
+      setInputValue(result.toString())
+
+    } else{
+       setInputValue((Number(numbers[0])/100).toString())
+    }
+  }
+    
+   else {setInputValue(eval(value).toString())}
+};
+
+const handleDelete = (inputValue)=>{
+  setInputValue(inputValue.slice(0, -1))
+}
+
+// const handleTokos = (a,b) =>{
+//   if(a && b){
+//     setInputValue(eval((a * b) / 100).toString())
+//   } else if (a){
+//     setInputValue(eval(a * 0.01).toString())
+//   } else{
+//     setInputValue(0)
+//   }
+// } 
+  return(
+    <Fragment>
+     
+      <CalculatorBody
+      inputValue={inputValue}
+      actions ={{
+        onClick: handleButton,
+        onEqualClick: handleEqual,
+        onDeleteClick: handleDelete,
+        onHakadirClick: handleHakadir
+      }}
+      />
+      
+    </Fragment>
+  )
+}
+export default Calculator
